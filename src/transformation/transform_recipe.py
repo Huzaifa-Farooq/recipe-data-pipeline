@@ -32,23 +32,23 @@ def parse_servings(servings_str):
     """
     if not servings_str or not re.search(r'\d', servings_str):
         return {
-            "quantity_min": None,
-            "quantity_max": None,
-            "unit": None
+            "serving_quantity_min": None,
+            "serving_quantity_max": None,
+            "serving_unit": None
         }
 
     if '-' not in servings_str and servings_str.isdigit():
         return {
-            "quantity_min": int(servings_str),
-            "quantity_max": int(servings_str),
-            "unit": "servings"
+            "serving_quantity_min": int(servings_str),
+            "serving_quantity_max": int(servings_str),
+            "serving_unit": "servings"
         }
 
     if re.search(r'^\d{1,}\s*-\s*\d{1,}$', servings_str):
         return {
-            "quantity_min": int(servings_str.split('-')[0].strip()),
-            "quantity_max": int(servings_str.split('-')[1].strip()),
-            "unit": "servings"
+            "serving_quantity_min": int(servings_str.split('-')[0].strip()),
+            "serving_quantity_max": int(servings_str.split('-')[1].strip()),
+            "serving_unit": "servings"
         }
 
     # Serving-related units
@@ -62,9 +62,9 @@ def parse_servings(servings_str):
         serving_max = serving_str.split('-')[1].strip() if '-' in serving_str else serving_min
  
         return {
-            "quantity_min": int(serving_min),
-            "quantity_max": int(serving_max),
-            "unit": "servings"
+            "serving_quantity_min": int(serving_min),
+            "serving_quantity_max": int(serving_max),
+            "serving_unit": "servings"
         }
 
     # cleanup
@@ -78,22 +78,22 @@ def parse_servings(servings_str):
         unit_str = match.group(3).strip()
 
         if '-' in quantity_str:
-            quantity_min, quantity_max = [q.strip() for q in quantity_str.split('-')]
+            serving_quantity_min, serving_quantity_max = [q.strip() for q in quantity_str.split('-')]
         else:
-            quantity_min = quantity_max = quantity_str
+            serving_quantity_min = serving_quantity_max = quantity_str
 
         return {
-            "quantity_min": int(quantity_min),
-            "quantity_max": int(quantity_max),
-            "unit": unit_str
+            "serving_quantity_min": int(serving_quantity_min),
+            "serving_quantity_max": int(serving_quantity_max),
+            "serving_unit": unit_str
         }
 
     # if no match, log and return None
     print(f"Could not parse servings: {servings_str}")
     return {
-        "quantity_min": None,
-        "quantity_max": None,
-        "unit": None
+        "serving_quantity_min": None,
+        "serving_quantity_max": None,
+        "serving_unit": None
     }
 
 
@@ -164,14 +164,20 @@ def transform_recipe(df: pl.DataFrame) -> pl.DataFrame:
     # dict to cols
     df = df.unnest(["cuisine_info", "servings_info"])
     df = df.drop(["cuisine_raw", "servings_raw", "data"])
+
+    # # countries df
+    # countries_df = df.select("country").unique().drop_nulls().with_row_index("country_id", offset=1)
+    # # get country_id for each recipe and drop it's name
+    # df = df.join(countries_df, on="country", how="left").drop("country")
+
     return df
 
 
 OTHER_IMAGES_SCHEMA = pl.List(pl.Utf8)
 SERVINGS_SCHEMA = pl.Struct([
-    pl.Field("quantity_min", pl.Int64),
-    pl.Field("quantity_max", pl.Int64),
-    pl.Field("unit", pl.Utf8)
+    pl.Field("serving_quantity_min", pl.Int64),
+    pl.Field("serving_quantity_max", pl.Int64),
+    pl.Field("serving_unit", pl.Utf8)
 ])
 CUISINE_SCHEMA = pl.Struct([
     pl.Field("continent", pl.Utf8),
