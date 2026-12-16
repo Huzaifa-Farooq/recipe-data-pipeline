@@ -13,5 +13,6 @@ RENAME_COLS_MAP = {
 }
 
 def transform_ingredients(df: pl.DataFrame) -> pl.DataFrame:
-    # TODO
+    df = df.explode('data').unnest()
+    df = df.rename(RENAME_COLS_MAP)
     return df
