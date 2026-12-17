@@ -1,21 +1,25 @@
+import polars as pl
+
+
+
 def extract_recipe(recipe):
     return {
-        "recipe_id": recipe.get("Recipe ID"),
-        "title": recipe.get("Recipe Title"),
-        "country": recipe.get("Country"),
-        "cuisine_raw": recipe.get("Cuisine"),
-        "servings_raw": recipe.get("Servings"),
-        "calories_total": recipe.get("Calories (KCal)"),
-        "protein_g_total": recipe.get("Protein (g)"),
-        "fat_g_total": recipe.get("Fat (g)"),
-        "carbs_g_total": recipe.get("Carbohydrates (g)"),
-        "cooking_time": recipe.get("Cooking Time"),
-        "preparation_time": recipe.get("Preparation Time"),
-        "dietary_style": recipe.get("Dietary Style"),
-        "source": recipe.get("Source"),
-        "recipedb_url": recipe.get("Recipe URL"),
-        "primary_image": recipe.get("PrimaryImage"),
-        "other_images": recipe.get("OtherImages"),
+        "Recipe ID": recipe.get("Recipe ID"),
+        "Recipe Title": recipe.get("Recipe Title"),
+        "Country": recipe.get("Country"),
+        "Cuisine": recipe.get("Cuisine"),
+        "Servings": recipe.get("Servings"),
+        "Calories (KCal)": recipe.get("Calories (KCal)"),
+        "Protein (g)": recipe.get("Protein (g)"),
+        "Fat (g)": recipe.get("Fat (g)"),
+        "Carbohydrates (g)": recipe.get("Carbohydrates (g)"),
+        "Cooking Time": recipe.get("Cooking Time"),
+        "Preparation Time": recipe.get("Preparation Time"),
+        "Dietary Style": recipe.get("Dietary Style"),
+        "Source": recipe.get("Source"),
+        "Recipe URL": recipe.get("Recipe URL"),
+        "PrimaryImage": recipe.get("PrimaryImage"),
+        "OtherImages": recipe.get("OtherImages"),
         "filename": recipe.get("filename"),
     }
 
@@ -58,7 +62,7 @@ def extract_all(recipe):
         "ratings": extract_rating(recipe)
     }
     # ensure recipe_id is present in all extracted objects
-    recipe_id = obj["recipe"].get("recipe_id")
+    recipe_id = obj["recipe"].get("Recipe ID")
     if recipe_id is None:
         raise ValueError("Recipe ID is missing in the recipe data.")
 

@@ -47,10 +47,10 @@ INSTRUCTIONS_STAGING_SCHEMA = pl.Struct([
 
 NUTRITION_STAGING_SCHEMA = pl.Struct([
     pl.Field("recipe_id", pl.Int64),
-    pl.Field("data", pl.Struct([
+    pl.Field("data", pl.List(pl.Struct([
         pl.Field("Nutrient", pl.Utf8),
         pl.Field("Quantity", pl.Float64),
-    ]))
+    ])))
 ])
 
 
@@ -65,11 +65,11 @@ RATING_STAGING_SCHEMA = pl.Struct([
 
 TEMPORAL_STAGING_SCHEMA = pl.Struct([
     pl.Field("recipe_id", pl.Int64),
-    pl.Field("data", pl.Struct([
+    pl.Field("data", pl.List(pl.Struct([
         pl.Field("Process Number", pl.Int64),
         pl.Field("Stage", pl.Utf8),
         pl.Field("Description", pl.Utf8),
-    ]))
+    ])))
 ])
 
 UTENSILS_STAGING_SCHEMA = pl.Struct([

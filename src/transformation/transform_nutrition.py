@@ -78,6 +78,6 @@ def transform_nutrition(df: pl.DataFrame) -> pl.DataFrame:
         pl.col("Nutrient").replace(renamed_map)
     )
 
-    df = df.rename({"Nutrient": "nutrien", "Quantity": "quantity"})
+    df = df.rename({"Nutrient": "nutrient", "Quantity": "quantity"})
 
     return df

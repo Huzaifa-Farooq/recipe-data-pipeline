@@ -1,7 +1,28 @@
-from utils import get_country_from_cuisine
+from transformation.utils import get_country_from_cuisine
 
 import re
 import polars as pl
+
+
+RECIPE_KEY_MAPPING = {
+    "Recipe ID": "recipe_id",
+    "Recipe Title": "recipe_name",
+    "Country": "country",
+    "Cuisine": "cuisine_raw",
+    "Servings": "servings_raw",
+    "Calories (KCal)": "calories_total",
+    "Protein (g)": "protein_g_total",
+    "Fat (g)": "fat_g_total",
+    "Carbohydrates (g)": "carbs_g_total",
+    "Cooking Time": "cooking_time",
+    "Preparation Time": "preparation_time",
+    "Dietary Style": "dietary_style",
+    "Source": "source",
+    "Recipe URL": "recipedb_url",
+    "PrimaryImage": "primary_image",
+    "OtherImages": "other_images",
+    "filename": "filename",
+}
 
 
 def parse_cuisine(cuisine_str):
@@ -151,6 +172,15 @@ def transform_recipe(df: pl.DataFrame) -> pl.DataFrame:
     df = df.with_columns(
         pl.col("data").struct.unnest()
     )
+
+    # appears once with the extraction dict and once with extracted data, so drop the duplicate
+    df = df.drop(['recipe_id'])
+
+    # rename columns
+    df = df.rename(RECIPE_KEY_MAPPING)
+
+    # use country from cuisine_raw
+    df = df.drop(["country"])
 
     df = df.with_columns(
         pl.col("cuisine_raw").map_elements(parse_cuisine, return_dtype=CUISINE_SCHEMA).alias("cuisine_info"),

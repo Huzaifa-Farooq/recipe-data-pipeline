@@ -1,4 +1,4 @@
-from polars import pl
+import polars as pl
 
 
 def transform_utensils(df: pl.DataFrame) -> pl.DataFrame:

@@ -4,6 +4,7 @@ from transformation.transform_nutrition import transform_nutrition
 from transformation.transform_recipe import transform_recipe
 from transformation.transform_rating import transform_rating
 from transformation.transform_temporal import transform_temporal
+from transformation.transform_utensils import transform_utensils
 
 import polars as pl
 
@@ -21,6 +22,8 @@ def transform(key, df: pl.DataFrame) -> pl.DataFrame:
         return transform_rating(df)
     elif key == "temporal_process":
         return transform_temporal(df)
+    elif key == "utensils":
+        return transform_utensils(df)
     else:
         print(f"Unknown transformation key: {key}")
         return df
